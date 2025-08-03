@@ -1,18 +1,34 @@
-let ingresos = [
-    {description: "Quincena", valor: 9000},
-    {description: "Venta", valor: 400}
+// let ingresos = [
+//     {description: "Quincena", valor: 9000},
+//     {description: "Venta", valor: 400}
+// ];
+
+// let egresos = [
+//     {description: "Renta", valor: 900},
+//     {description: "Ropa", valor: 400}
+// ];
+
+// import {Ingreso} from './Ingreso.js';
+
+const ingresos = [
+    new Ingreso('Salario', 3000),
+    new Ingreso('Venta auto', 600)
 ];
 
-let egresos = [
-    {description: "Renta", valor: 900},
-    {description: "Ropa", valor: 400}
+const egresos = [
+    new Egreso('Renta', 1000),
+    new Egreso('Ropa', 300)
 ];
 
 const cargarCabecero = () =>{
-     let presupuesto = totalIngresos() - totalEgresos();
-     let porcentajeEgreso = totalEgresos() / totalIngresos();
+    const total_ingresos = totalIngresos();
+    const total_egresos = totalEgresos();
+     let presupuesto = total_ingresos - total_egresos;
+     let porcentajeEgreso = total_egresos / total_ingresos;
      console.log(formatoMoneda(presupuesto));
      console.log(formatoPorcentaje(porcentajeEgreso));
+     console.log(formatoMoneda(total_ingresos));
+     console.log(formatoMoneda(total_egresos));
 }
 
 const totalIngresos = () =>{
@@ -20,7 +36,6 @@ const totalIngresos = () =>{
     for (let ingreso of ingresos) {
         totalIngresos += ingreso.valor;
     }
-    // console.log(formatoMoneda(totalIngresos));
     return totalIngresos;
 }
 
@@ -29,7 +44,6 @@ const totalEgresos = () =>{
     for (let egreso of egresos) {
         totalEgresos += egreso.valor;
     }
-    // console.log(formatoMoneda(totalEgresos));
     return totalEgresos;
 }
 
