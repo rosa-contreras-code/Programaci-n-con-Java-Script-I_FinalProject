@@ -7,6 +7,6 @@ class Egreso extends Dato{
     }
 
     get id(){
-        return this.id;
+        return this._id;
     }
 }

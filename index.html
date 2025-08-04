@@ -6,17 +6,17 @@
     <link rel="stylesheet" href="css/estilos.css">
     <title>Document</title>
 </head>
-<body>
+<body onload="cargarApp();">
     <div class="cabecero">
         <div class="presupuesto">
             <div class="presupuesto_titulo">Presupuesto Disponible</div>
 
-            <div class="presupuesto_valor">+2,000.00</div>
+            <div id="presupuesto" class="presupuesto_valor">+2,000.00</div>
 
             <div class="presupuesto_ingreso limpiarEstilos">
                 <div class="presupuesto_ingreso--texto">Ingresos</div>
                 <div class="derecha">
-                    <div class="presupuesto_ingreso--valor">+4,000.00</div>
+                    <div id="ingresos" class="presupuesto_ingreso--valor">+4,000.00</div>
                     <div class="presupuesto_ingreso--porcentaje"> </div>
                 </div>
             </div>
@@ -24,13 +24,13 @@
             <div class="presupuesto_egreso limpiarEstilos">
                 <div class="presupuesto_egreso--texto">Egresos</div>
                 <div class="derecha limpiarEstilos">
-                    <div class="presupuesto_egreso--valor">-1,900.00</div>
-                    <div class="presupuesto_egreso--porcentaje">45%</div>
+                    <div id="egresos" class="presupuesto_egreso--valor">-1,900.00</div>
+                    <div id="porcentaje" class="presupuesto_egreso--porcentaje">45%</div>
                 </div>
             </div>
         </div>
     </div>
-    <form action="" id="forma">
+    <form action="" id="forma" onsubmit="return false;">
         <div class="agregar">
             <div class="agregar_contenedor">
                 <select class="agregar_tipo" name="" id="tipo">
@@ -38,8 +38,8 @@
                     <option value="egreso">-</option>
                 </select>
                 <input type="text" class="agregar_descripcion" name="" id="descripcion" placeholder="Agregar Descripción">
-                <input type="number" class="agregar_valor" name="" id="" placeholder="Valor" step="any">
-                <button type="button" class="agregar_btn">
+                <input type="number" class="agregar_valor" name="" id="valor" placeholder="Valor" step="any">
+                <button type="button" class="agregar_btn" onclick="agregarDato();">
                     <ion-icon name="checkmark-circle-outline"></ion-icon>
                 </button>
             </div>
