@@ -98,7 +98,7 @@ const crearIngresoHTML = ingreso =>{
 }
 
 const crearEgresoHTML = egreso =>{
-    const porcentaje = totalIngresos() > 0 ? egreso.valor / totalIngresos() : 0;
+    const porcentaje = totalEgresos() > 0 ? egreso.valor / totalEgresos() : 0;
     const egresoHTML = 
                 `<div class="elemento limpiarEstilos">
                     <div class="elemento_descripcion">${egreso.descripcion}</div>
