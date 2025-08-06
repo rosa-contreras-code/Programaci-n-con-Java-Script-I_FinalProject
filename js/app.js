@@ -32,7 +32,7 @@ const cargarCabecero = () => {
     const total_ingresos = totalIngresos();
     const total_egresos = totalEgresos();
     let presupuesto = total_ingresos - total_egresos;
-    let porcentajeEgreso = total_egresos / total_ingresos;
+    let porcentajeEgreso = total_ingresos != 0 ?  total_egresos / total_ingresos: 0;
 
     document.getElementById("presupuesto").innerHTML = formatoMoneda(presupuesto);
     document.getElementById("porcentaje").innerHTML = formatoPorcentaje(porcentajeEgreso);
